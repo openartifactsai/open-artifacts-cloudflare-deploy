@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   preview:
-    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/pipeline.yml@fee84e9e5b2f5e626267ead437cf850e4c53ea35 # main after v0.1.0 (untagged)
+    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/pipeline.yml@fee84e9e5b2f5e626267ead437cf850e4c53ea35 # v0.2.0
     permissions:
       contents: read
     with:
