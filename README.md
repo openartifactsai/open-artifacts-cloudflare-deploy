@@ -124,8 +124,8 @@ The kit has not yet been confirmed on a real account by its maintainers. If you 
 
 ## Day to day
 
-- **Upgrade Open Artifacts:** set `application.version` and `application.commit` in `deployment.yaml` to a newer
-  release and the commit its tag points at, then run Preview and Deploy. Find the commit with
+- **Upgrade Open Artifacts:** set `application.version` in `deployment.yaml` to a newer release tag, then run
+  Preview and Deploy. If you pinned `application.commit`, set it to the commit the new tag points at:
   `git ls-remote https://github.com/openartifactsai/open-artifacts refs/tags/vX.Y.Z 'refs/tags/vX.Y.Z^{}'` (for an
   annotated tag, the `^{}` line). Read
   [upgrades and rollbacks](https://github.com/openartifactsai/open-artifacts-deploy-kit/blob/main/docs/upgrades.md)

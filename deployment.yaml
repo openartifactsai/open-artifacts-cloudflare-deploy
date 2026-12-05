@@ -5,12 +5,13 @@
 # Secrets never go in this file: they are GitHub Secrets.
 apiVersion: deploy.open-artifacts.ai/v1alpha1
 
-# The application release. Upgrade by changing both lines to another release tag and the commit it points at
-# (see the README). The build refuses a tag that does not point at this commit.
+# The application release. To upgrade, change `version` to another release tag (see the README). The build uses the
+# commit the tag points at when it runs. To pin that commit, so a moved tag cannot change what you deploy, uncomment
+# `commit` and set it to the commit the tag points at; the build then refuses a tag that points elsewhere.
 application:
   repository: openartifactsai/open-artifacts
   version: v0.23.0
-  commit: 985c551ba99cfac6fc1363cec5230aa72c221b58
+  # commit: 985c551ba99cfac6fc1363cec5230aa72c221b58
 
 provider: cloudflare
 
