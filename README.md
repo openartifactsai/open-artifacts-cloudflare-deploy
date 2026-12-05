@@ -15,8 +15,9 @@ says where to look. Nothing in this repository deletes data, and every workflow 
 
 ### Before you start
 
-- A Cloudflare account on **Workers Paid**, with a **workers.dev subdomain** (open *Workers & Pages* in the dashboard
-  once and pick one).
+- A Cloudflare account, with a **workers.dev subdomain** (open *Workers & Pages* in the dashboard once and pick one).
+  The free Workers plan is enough to start; if you see **Error 1102** (a request needed more than its 10 ms of CPU),
+  move the account to Workers Paid (USD 5 a month). Details: [plan limits](https://github.com/openartifactsai/open-artifacts-deploy-kit#prerequisites).
 - A **domain used for nothing else**, added to that account as an **active** zone, with no DNS records below its apex
   (records at the apex, such as MX, are fine). For a test, a cheap spare domain is best.
 - A **Pulumi Cloud** account. The free individual plan is enough; on it, your stack name starts with your Pulumi user
@@ -89,6 +90,7 @@ The smoke test only proves that the site answers. These checks cover what it doe
 | The zone serves only artifacts | Open `https://anything.<your zone>/` | An error, not the app's home page |
 | Sharing | Share the artifact by link; open the link in a private window | It opens, with the role you chose |
 | Public access is off | Try to set the artifact's general access to public | Refused (`settings.publicAccess: false`) |
+| No CPU errors | Repeat the checks above with a larger artifact | No **Error 1102**. If one appears, note the action and report it |
 | Deploys are repeatable | Run **Preview**, then **Deploy**, then **Preview** again | First Preview: one `update` of the Worker, everything else `same` (expected once). Last Preview: only `same` |
 
 Optional, to see the guardrails work: on `main`, change `cloudflare.databaseName`, run **Preview**, then revert the
