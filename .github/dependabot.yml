@@ -1,0 +1,8 @@
+# Proposes updates of the kit (the commit SHA in the three workflows) as pull requests. The application version in
+# deployment.yaml is never bumped automatically.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

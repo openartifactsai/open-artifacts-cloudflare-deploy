@@ -1,0 +1,24 @@
+# Deploys deployment.yaml with the Open Artifacts deployment kit, pinned to a commit. Started by hand. The first
+# deploy needs initialize_stack to create the Pulumi stack; leave it off afterwards. The kit refuses other events
+# than a manual run or a push, and creates a stack only on a manual run.
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      initialize_stack:
+        description: First deploy only. Create the Pulumi stack named by PULUMI_STACK if it does not exist.
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: openartifactsai/open-artifacts-self-hosted-deployment-template/.github/workflows/pipeline.yml@fa8d4a19b8bb9a49126ab250ed2d2be0b455a1cd # pre-release
+    permissions:
+      contents: read
+    with:
+      apply: true
+      initialize_stack: ${{ inputs.initialize_stack == true }}
+    secrets: inherit

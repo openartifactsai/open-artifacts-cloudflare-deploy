@@ -1,0 +1,15 @@
+# Checks deployment.yaml against the pinned kit on every change. No secrets.
+name: Validate
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  config-check:
+    uses: openartifactsai/open-artifacts-self-hosted-deployment-template/.github/workflows/config-check.yml@fa8d4a19b8bb9a49126ab250ed2d2be0b455a1cd # pre-release
+    permissions:
+      contents: read

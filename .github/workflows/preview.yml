@@ -1,0 +1,17 @@
+# Shows what a deploy would change, without changing anything. Started by hand.
+name: Preview
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  preview:
+    uses: openartifactsai/open-artifacts-self-hosted-deployment-template/.github/workflows/pipeline.yml@fa8d4a19b8bb9a49126ab250ed2d2be0b455a1cd # pre-release
+    permissions:
+      contents: read
+    with:
+      apply: false
+      initialize_stack: false
+    secrets: inherit
