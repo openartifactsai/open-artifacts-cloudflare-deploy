@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   deploy:
-    uses: openartifactsai/open-artifacts-self-hosted-deployment-template/.github/workflows/pipeline.yml@fa8d4a19b8bb9a49126ab250ed2d2be0b455a1cd # pre-release
+    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/pipeline.yml@36b0ae9a6d45f13300cb4c175cb5aa41eed7be7f # pre-release
     permissions:
       contents: read
     with:
