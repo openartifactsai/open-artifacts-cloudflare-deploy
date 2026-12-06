@@ -39,10 +39,16 @@ pull request.
 
 **Expect:** Validate green on the pull request. Merge it.
 
-### 3. Add the environment, Variables and Secrets
+### 3. Add the Variables and Secrets
 
-In *Settings > Environments*, create an environment named `production`. Under *Deployment branches*, allow only
-`main`. Add:
+Where they go depends on the repository:
+
+- **Public repository, or private on GitHub Pro, Team or Enterprise:** in *Settings > Environments*, create an
+  environment named `production`. Under *Deployment branches*, allow only `main`. Add them there.
+- **Private repository on GitHub Free:** environment secrets are not available. Add them in *Settings > Secrets and
+  variables > Actions* as repository Variables and Secrets. This is how the first live deploy ran (2026-12-06).
+
+Add:
 
 | Kind | Name | Value |
 | --- | --- | --- |
@@ -54,6 +60,10 @@ In *Settings > Environments*, create an environment named `production`. Under *D
 | Secret | `OA_OWNER_KEY` | Output of `openssl rand -base64 32 \| tr -d '\n=+/'`; keep a copy, you sign in with it |
 
 Keep a copy of both generated keys outside GitHub: GitHub Secrets cannot be read back.
+
+The Deploy and Preview workflows pass each secret to the kit by name. Keep it that way: `secrets: inherit` does not
+reach the kit, which lives in another organization, and the deploy then stops with "These secrets reached the kit
+empty".
 
 ### 4. Deploy
 
@@ -113,7 +123,7 @@ database deletes the catalog. To remove a deployment you no longer need:
 1. In the Cloudflare dashboard, delete the Worker, the D1 database, the `*.<your zone>` DNS record and the
    `*.<your zone>/*` route.
 2. Remove the stack from Pulumi Cloud: `pulumi stack rm <PULUMI_STACK> --force` with the Pulumi CLI, logged in.
-3. Revoke the Cloudflare and Pulumi tokens, and delete the `production` environment.
+3. Revoke the Cloudflare and Pulumi tokens, and delete the Variables and Secrets (or the `production` environment).
 
 This procedure has not been run yet.
 

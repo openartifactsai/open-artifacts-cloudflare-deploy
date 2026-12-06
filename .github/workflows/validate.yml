@@ -10,6 +10,6 @@ permissions: {}
 
 jobs:
   config-check:
-    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/config-check.yml@fee84e9e5b2f5e626267ead437cf850e4c53ea35 # v0.2.0
+    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/config-check.yml@a37a01232cd09d00558588c5fb4a120dc0f45a46 # v0.3.0
     permissions:
       contents: read
