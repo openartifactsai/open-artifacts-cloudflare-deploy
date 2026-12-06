@@ -15,7 +15,8 @@ says where to look. Nothing in this repository deletes data, and every workflow 
 
 ### Before you start
 
-- A Cloudflare account, with a **workers.dev subdomain** (open *Workers & Pages* in the dashboard once and pick one).
+- A Cloudflare account, with a **workers.dev subdomain** (open *Workers & Pages* in the dashboard once and pick one),
+  unless the app gets a host name of its own (`domains.app`, see step 2).
   The free Workers plan is enough to start; if you see **Error 1102** (a request needed more than its 10 ms of CPU),
   move the account to Workers Paid (USD 5 a month). Details: [plan limits](https://github.com/openartifactsai/open-artifacts-deploy-kit#prerequisites).
 - A **domain used for nothing else**, added to that account as an **active** zone, with no DNS records below its apex
@@ -32,10 +33,15 @@ Click **Use this template**, and create your repository (private is fine). Open 
 **Expect:** a **Validate** run for the first commit, green. It checks `deployment.yaml` with the kit, which proves
 your repository can reach the kit. The placeholder zone is allowed at this point.
 
-### 2. Set your content zone
+### 2. Set your domains
 
-Edit `deployment.yaml`: set `domains.content.zone` to your dedicated zone, and read `settings`. Make the change in a
-pull request.
+Edit `deployment.yaml`: set `domains.content` to your dedicated zone, and read `settings`. Make the change in a pull
+request.
+
+The app is on workers.dev unless you set `domains.app` to a host name of your own, such as `artifacts.example.com`. It
+must be on a zone of the same Cloudflare account and on another domain than the content zone, and the name itself must
+have no A, AAAA or CNAME record. Give the Cloudflare token Zone: Read, DNS: Read and Workers Routes: Edit on that zone.
+The deploy adds a Custom Domain and turns workers.dev off. Its certificate can take about five minutes.
 
 **Expect:** Validate green on the pull request. Merge it.
 
@@ -73,11 +79,12 @@ empty".
 
 - **Build release** (no secrets) builds the pinned Open Artifacts release.
 - **Deploy** runs the rest. Its summary shows a **Plan check** table with 7 `create` rows (the Pulumi stack, the D1
-  database, the Worker, its workers.dev address, the cron trigger, the DNS record and the route) and "No destructive
-  or unsafe change found."
+  database, the Worker, its workers.dev address, the cron trigger, the DNS record and the route; one more, the Custom
+  Domain, with `domains.app`) and "No destructive or unsafe change found."
 - The smoke test passes four checks: app health, content origin reaches the Worker, content origin does not serve the
-  app, sign-in page.
-- The summary ends with your **App URL**, `https://open-artifacts.<your-subdomain>.workers.dev`.
+  app, sign-in page. With `domains.app`, a fifth: workers.dev no longer serves the app.
+- The summary ends with your **App URL**: `https://open-artifacts.<your-subdomain>.workers.dev`, or
+  `https://<domains.app>`.
 
 A smoke test that fails right after the first deploy is often a new DNS name that is not answering yet: wait a few
 minutes and run Deploy again (without **initialize_stack**).
@@ -121,7 +128,7 @@ The kit does not delete deployments, on purpose: deleting the Worker deletes eve
 database deletes the catalog. To remove a deployment you no longer need:
 
 1. In the Cloudflare dashboard, delete the Worker, the D1 database, the `*.<your zone>` DNS record and the
-   `*.<your zone>/*` route.
+   `*.<your zone>/*` route (and, with `domains.app`, the Worker's Custom Domain).
 2. Remove the stack from Pulumi Cloud: `pulumi stack rm <PULUMI_STACK> --force` with the Pulumi CLI, logged in.
 3. Revoke the Cloudflare and Pulumi tokens, and delete the Variables and Secrets (or the `production` environment).
 

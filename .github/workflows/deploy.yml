@@ -15,7 +15,7 @@ permissions: {}
 
 jobs:
   deploy:
-    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/pipeline.yml@a37a01232cd09d00558588c5fb4a120dc0f45a46 # v0.3.0
+    uses: openartifactsai/open-artifacts-deploy-kit/.github/workflows/pipeline.yml@fd29d04948672cd1c85019d36650a159ce0e19e4 # v0.4.0
     permissions:
       contents: read
     with:

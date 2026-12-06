@@ -16,13 +16,14 @@ application:
 provider: cloudflare
 
 domains:
-  # The app (sign-in, home page, APIs, remote MCP) is served at https://<workerName>.<your-account>.workers.dev.
-  app:
-    mode: workers-dev
   # Artifacts are served at https://{id}.<zone>. Use a zone on your Cloudflare account that serves nothing else:
   # the Worker takes every subdomain of it. Deploys are refused until you replace the placeholder.
-  content:
-    zone: "<your-content-zone>"
+  content: "<your-content-zone>"
+  # The app (sign-in, home page, APIs, remote MCP) is served at https://<workerName>.<your-account>.workers.dev.
+  # To serve it on a host name of your own instead, uncomment `app`: a name on a zone of the same Cloudflare account,
+  # on another domain than the content zone, with no A, AAAA or CNAME record yet. The workers.dev address is then
+  # turned off.
+  # app: artifacts.example.com
 
 settings:
   ownerName: Owner
