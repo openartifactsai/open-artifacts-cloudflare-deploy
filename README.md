@@ -53,9 +53,9 @@ Add:
 | Kind | Name | Value |
 | --- | --- | --- |
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard, *Account home*, Account ID |
-| Variable | `PULUMI_STACK` | `<your Pulumi user or organization>/open-artifacts/production` |
+| Variable | `PULUMI_STACK` | `<your Pulumi organization>/open-artifacts/production`. A new Pulumi Cloud account comes with an organization, often named after your email and ending in `-org`; copy its name from the organization switcher |
 | Secret | `CLOUDFLARE_API_TOKEN` | A custom token with the [permissions in the kit's README](https://github.com/openartifactsai/open-artifacts-deploy-kit#cloudflare-api-token) |
-| Secret | `PULUMI_ACCESS_TOKEN` | Pulumi Cloud, *Access tokens*; give it an expiry |
+| Secret | `PULUMI_ACCESS_TOKEN` | Pulumi Cloud: open the account menu at the bottom left, *Personal access tokens* (or search "personal access token" in the sidebar), create one with an expiry |
 | Secret | `OA_SIGNING_KEYS` | Output of `openssl rand -base64 48 \| tr -d '\n=+/'` |
 | Secret | `OA_OWNER_KEY` | Output of `openssl rand -base64 32 \| tr -d '\n=+/'`; keep a copy, you sign in with it |
 
